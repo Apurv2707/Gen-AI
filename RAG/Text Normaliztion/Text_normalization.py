@@ -1,3 +1,5 @@
+import re
+
 class TextNormalization:
     def __init__(self, data):
         if type(data) == str:
@@ -36,8 +38,22 @@ class TextNormalization:
     def correct_spelling(self) -> str:
         from textblob import TextBlob
         self.data = str(TextBlob(self.data).correct())
+    def remove_duplicate_content(self) -> str:
+        data = []
+        for sentence in self.data.split('\n\n'):
+            if sentence not in data:
+                data.append(sentence)
+        self.data = " ".join(data)
+    
     def remove_punctuation(self) -> str:
         import string
         punc = string.punctuation
         self.data = re.sub(f"[{punc}]", "", self.data)
         # return normalized_text
+
+    def remove_extra_whitespace(self) -> str:
+        self.data = re.sub(r'\s+', ' ', self.data).strip()  
+    def tokenize(self) -> str:
+        pass
+
+

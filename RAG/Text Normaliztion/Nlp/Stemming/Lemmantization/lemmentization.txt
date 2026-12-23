@@ -1,0 +1,3 @@
+what is Lemmantization?
+
+Lemmantization is a NLP  Technique that converts  words to its root form
