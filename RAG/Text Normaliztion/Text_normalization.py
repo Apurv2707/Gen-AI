@@ -55,5 +55,14 @@ class TextNormalization:
         self.data = re.sub(r'\s+', ' ', self.data).strip()  
     def tokenize(self) -> str:
         pass
+    def stem_text(self, text):
+        from nltk.stem import PorterStemmer
+        self.stemmer = PorterStemmer()
+        return [self.stemmer.stem(word) for word in text.lower().split()]
+
+    def lemmatize_text(self, text, pos="v"):
+        from nltk.stem import WordNetLemmatizer
+        self.lemmatizer = WordNetLemmatizer()
+        return [self.lemmatizer.lemmatize(word, pos=pos) for word in text.lower().split()]
 
 
